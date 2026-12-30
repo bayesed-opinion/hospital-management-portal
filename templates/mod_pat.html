@@ -12,7 +12,7 @@
     <style>
         body {
             height: 100vh;
-            background: url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed;
+            background: url('{{ url_for("static", filename="background.jpg") }}') no-repeat center center fixed;
             background-size: cover;
             color: white;
         }
@@ -68,6 +68,7 @@
 </head>
 
 <body>
+{% include "_messages.html" %}
 
     <div class="overlay"></div>
 
@@ -175,6 +176,7 @@
 
                                     <form method="POST"
                                         action="{{ url_for('web.update_patient', pat_id=patient.id) }}">
+                                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                                         <div class="modal-header">
                                             <h5 class="modal-title">Update Patient</h5>
@@ -235,6 +237,7 @@
 
                                         <form method="POST"
                                             action="{{ url_for('web.delete_patient', pat_id=patient.id) }}">
+                                          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                             <button type="submit" class="btn btn-danger">Yes, Blacklist</button>
                                         </form>
 

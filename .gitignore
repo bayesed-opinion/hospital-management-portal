@@ -1,6 +1,12 @@
 __pycache__/
 *.pyc
+.pytest_cache/
+.ruff_cache/
 instance/
 *.db
 .env
 venv/
+.venv/
+.vscode/
+.idea/
+.DS_Store

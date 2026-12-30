@@ -10,7 +10,7 @@
 
   <style>
     body{
-      background:url('{{ url_for("static", filename="Background Image.png") }}') 
+      background:url('{{ url_for("static", filename="background.jpg") }}') 
       no-repeat center center fixed;
       background-size:cover;
       color:white;
@@ -30,6 +30,7 @@
 </head>
 
 <body>
+{% include "_messages.html" %}
   <div class="overlay"></div>
 
   <div class="container position-relative">

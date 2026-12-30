@@ -1,0 +1,5 @@
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 10000; max-width: 380px;">
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+  <div class="alert alert-{{ category }} mb-2" role="alert">{{ message }}</div>
+  {% endfor %}
+</div>

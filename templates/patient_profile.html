@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
   <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
   <style>
-    body{ background: url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed; background-size:cover; color:white; height:100vh; }
+    body{ background: url('{{ url_for("static", filename="background.jpg") }}') no-repeat center center fixed; background-size:cover; color:white; height:100vh; }
     .overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.35); }
     .content-box{ background: rgba(0,0,0,0.65); padding:20px; border-radius:12px; margin-top:30px; }
     .back-btn{ position:absolute; left:30px; top:20px; padding:8px 16px; background:#4CAF50; color:white; border-radius:12px; text-decoration:none; }
@@ -16,6 +16,7 @@
   </style>
 </head>
 <body>
+{% include "_messages.html" %}
   <div class="overlay"></div>
   <div class="container position-relative">
     <a class="back-btn" href="{{ url_for('patient.patient_dashboard') }}">← Back</a>
@@ -25,6 +26,7 @@
       <h2 class="text-center mb-3">Update Profile</h2>
 
       <form method="POST" action="{{ url_for('patient.patient_profile') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="row g-3">
           <div class="col-md-6">
             <label>Full name</label>

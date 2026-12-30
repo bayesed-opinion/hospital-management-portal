@@ -10,7 +10,7 @@
     <style>
         body {
             height: 100vh;
-            background: url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed;
+            background: url('{{ url_for("static", filename="background.jpg") }}') no-repeat center center fixed;
             background-size: cover;
             color: white;
         }
@@ -82,6 +82,7 @@
     </style>
 </head>
 <body>
+{% include "_messages.html" %}
 
     <div class="overlay"></div>
 
@@ -103,6 +104,7 @@
 
             <h2>Login</h2>
             <form method="POST" action="{{ url_for('auth.login') }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="mb-3">
                     <label class="form-label">Username</label>
                     <input type="text" class="form-control" name="username" required>
@@ -120,7 +122,7 @@
 
             <div class="register-link">
                 Do not have an account?
-                <a href="{{ url_for('web.register') }}">Register</a>
+                <a href="{{ url_for('auth.register') }}">Register</a>
             </div>
 
         </div>
