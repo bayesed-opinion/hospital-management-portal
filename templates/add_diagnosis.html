@@ -10,7 +10,7 @@
 
   <style>
     body {
-      background:url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed;
+      background:url('{{ url_for("static", filename="background.jpg") }}') no-repeat center center fixed;
       background-size:cover; color:white; height:100vh;
     }
     .overlay {
@@ -38,6 +38,7 @@
 </head>
 
 <body>
+{% include "_messages.html" %}
   <div class="overlay"></div>
 
   <div class="container position-relative">
@@ -47,6 +48,7 @@
       <h2 class="text-center mb-4">Add Diagnosis</h2>
 
       <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="mb-3">
           <label class="form-label">Enter Diagnosis</label>
           <textarea class="form-control" name="diagnosis" rows="5" required></textarea>

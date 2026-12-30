@@ -10,7 +10,7 @@
 
   <style>
     body{
-      background:url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed;
+      background:url('{{ url_for("static", filename="background.jpg") }}') no-repeat center center fixed;
       background-size:cover; color:white; height:100vh;
     }
     .overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.35); }
@@ -39,6 +39,7 @@
 </head>
 
 <body>
+{% include "_messages.html" %}
   <div class="overlay"></div>
 
   <div class="container position-relative">
@@ -86,6 +87,7 @@
 
                 {% elif slot.state == 'available' %}
                   <form method="POST" action="{{ url_for('patient.reschedule_commit', appt_id=appointment.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <input type="hidden" name="date" value="{{ day.date_str }}">
                     <input type="hidden" name="start_time" value="{{ slot.start_time }}">
                     <button class="slot-btn slot-available" type="submit">Move Here</button>

@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
   <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
   <style>
-    body{ height:100vh; background: url('{{ url_for("static", filename="Background Image.png") }}') no-repeat center center fixed; background-size:cover; color:white; }
+    body{ height:100vh; background: url('{{ url_for("static", filename="background.jpg") }}') no-repeat center center fixed; background-size:cover; color:white; }
     .overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.35); }
     .content-box{ background: rgba(0,0,0,0.65); padding:20px; border-radius:12px; margin-top:30px; }
     .back-btn{ position:absolute; left:30px; top:20px; padding:8px 16px; background:#4CAF50; color:white; border-radius:12px; text-decoration:none; }
@@ -17,6 +17,7 @@
   </style>
 </head>
 <body>
+{% include "_messages.html" %}
   <div class="overlay"></div>
   <div class="container position-relative">
     <a href="{{ url_for('doctor.doctor_dashboard') }}" class="back-btn">← Back</a>
@@ -67,11 +68,13 @@
               
               <td>
                 <form method="POST" action="{{ url_for('doctor.update_appointment', appt_id=appt.id) }}" class="d-inline">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                   <input type="hidden" name="status" value="completed">
                   <button type="submit" class="btn btn-success btn-small">Completed</button>
                 </form>
 
                 <form method="POST" action="{{ url_for('doctor.update_appointment', appt_id=appt.id) }}" class="d-inline ms-1">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                   <input type="hidden" name="status" value="cancelled">
                   <button type="submit" class="btn btn-danger btn-small">Cancelled</button>
                 </form>
@@ -110,6 +113,7 @@
               </td>
               <td>
                 <form method="POST" action="{{ url_for('doctor.update_appointment', appt_id=appt.id) }}" style="display:inline">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                   <input type="hidden" name="status" value="Booked">
                   <button class="btn btn-sm btn-warning">Mark Booked</button>
                 </form>
